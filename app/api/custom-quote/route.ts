@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { sendQuoteRequest } from '@/lib/request-quote-send-grid';
+import { sendQuoteRequest } from '@/lib/resend';
 
 export async function POST(request: Request) {
   try {

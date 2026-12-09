@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { sendEmail } from '@/lib/send-grid';
+import { sendEmail } from '@/lib/resend';
 
 function isString(value: unknown): value is string {
   return typeof value === 'string';
