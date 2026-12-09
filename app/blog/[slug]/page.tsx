@@ -27,6 +27,8 @@ export async function generateMetadata({
     path: `/blog/${post.slug}`,
     type: 'article',
     image: post.image,
+    publishedTime: post.publishedAt ?? post.createdAt,
+    authors: post.authorName ? [post.authorName] : undefined,
   });
 }
 

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 export const SITE_URL = 'https://www.securepal.com.au';
 
-const socialImage = '/images/1.png';
+const socialImage = '/opengraph-image';
 
 interface PageMetadataOptions {
   title: string;
@@ -12,6 +12,8 @@ interface PageMetadataOptions {
   indexable?: boolean;
   type?: 'website' | 'article';
   image?: string;
+  publishedTime?: string;
+  authors?: string[];
 }
 
 export function createPageMetadata({
@@ -21,9 +23,16 @@ export function createPageMetadata({
   indexable = true,
   type = 'website',
   image = socialImage,
+  publishedTime,
+  authors,
 }: PageMetadataOptions): Metadata {
   const url = new URL(path, SITE_URL).toString();
   const brandedTitle = `${title} | SecurePal`;
+  const isDefaultSocialImage = image === socialImage;
+
+  const openGraphImage = isDefaultSocialImage
+    ? { url: image, width: 1200, height: 630, alt: title }
+    : { url: image, alt: title };
 
   return {
     title: { absolute: brandedTitle },
@@ -37,7 +46,9 @@ export function createPageMetadata({
       siteName: 'SecurePal',
       locale: 'en_AU',
       type,
-      images: [{ url: image, alt: title }],
+      ...(type === 'article' && publishedTime ? { publishedTime } : {}),
+      ...(type === 'article' && authors?.length ? { authors } : {}),
+      images: [openGraphImage],
     },
     twitter: {
       card: 'summary_large_image',
