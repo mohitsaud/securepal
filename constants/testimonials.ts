@@ -32,7 +32,7 @@ export const testimonialsData = [
     image: '/avatars/zestlife.jpg',
   },
   {
-    name: 'Bailenelson',
+    name: 'Baileynelson',
     feedback:
       'SecurePal delivered reliable IT support and proactive cybersecurity for our business. Their team is responsive, strategic, and easy to work with, helping us stay secure and efficient as we grow.',
     homepagetext:
