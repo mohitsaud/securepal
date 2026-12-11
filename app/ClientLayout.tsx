@@ -7,7 +7,6 @@ import Script from 'next/script';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
-import WhatsAppButton from '@/components/WhatsAppButton';
 import { Toaster } from '@/components/ui/sonner';
 
 declare global {
@@ -35,7 +34,7 @@ export default function ClientLayout({
   }, [pathname]);
 
   return (
-    <div>
+    <div suppressHydrationWarning>
       {/* Google Analytics */}
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-58KHW3KDNN"
@@ -66,14 +65,22 @@ export default function ClientLayout({
         `}
       </Script>
 
-      <noscript>
-        <img
-          height="1"
-          width="1"
-          style={{ display: 'none' }}
-          src="https://www.facebook.com/tr?id=1676326383327587&ev=PageView&noscript=1"
-        />
-      </noscript>
+      {/* Tawk.to Live Chat */}
+      {!isAdminRoute && (
+        <Script id="tawk-to" strategy="afterInteractive">
+          {`
+            var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+            (function(){
+              var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+              s1.async=true;
+              s1.src='https://embed.tawk.to/6b1b5eee6e727043f1756532/1k9helkus';
+              s1.charset='UTF-8';
+              s1.setAttribute('crossorigin','*');
+              s0.parentNode.insertBefore(s1,s0);
+            })();
+          `}
+        </Script>
+      )}
 
       {/* UI */}
       <div className="flex min-h-screen flex-col">
@@ -81,7 +88,6 @@ export default function ClientLayout({
         <main className="flex-1">{children}</main>
         {!isAdminRoute && <Footer />}
         {!isAdminRoute && <ScrollToTopButton />}
-        {!isAdminRoute && <WhatsAppButton />}
         <Toaster position="top-right" richColors />
       </div>
     </div>
