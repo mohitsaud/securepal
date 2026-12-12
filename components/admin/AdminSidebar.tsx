@@ -33,12 +33,13 @@ function SidebarContent({ onClose, onToggleDesktop }: SidebarContentProps) {
           className="flex items-center gap-2.5 rounded-lg p-1 transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50"
         >
           <Image
-            src="/images/securepal-logo-navy.png"
+            src="/logos/svg/securepal-icon-white.svg"
             alt="SecurePal"
             width={48}
             height={48}
             className="h-12 w-12 object-contain"
             priority
+            unoptimized
           />
           <div className="leading-tight">
             <span className="block text-sm font-bold tracking-tight text-white">SecurePal</span>
@@ -148,11 +149,12 @@ export default function AdminSidebar({
           </button>
           <div className="flex items-center gap-2">
             <Image
-              src="/images/securepal-logo-navy.png"
+              src="/logos/svg/securepal-icon-white.svg"
               alt="SecurePal"
               width={32}
               height={32}
               className="h-8 w-8 object-contain"
+              unoptimized
             />
             <span className="text-sm font-bold text-white leading-none">
               SecurePal <span className="font-normal text-cyan">Admin</span>

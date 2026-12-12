@@ -17,12 +17,13 @@ export default async function AdminLoginPage() {
         <div>
           <Link href="/" aria-label="SecurePal home" className="inline-block">
             <Image
-              src="/images/securepal-logo-navy.png"
+              src="/logos/svg/securepal-icon-white.svg"
               alt="SecurePal"
               width={88}
               height={88}
               className="h-20 w-20 object-contain"
               priority
+              unoptimized
             />
           </Link>
           <div className="mt-8">
@@ -53,11 +54,12 @@ export default async function AdminLoginPage() {
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy p-1 shadow-sm">
               <Image
-                src="/images/securepal-logo-navy.png"
+                src="/logos/svg/securepal-icon-white.svg"
                 alt="SecurePal"
                 width={40}
                 height={40}
                 className="h-10 w-10 object-contain"
+                unoptimized
               />
             </div>
             <div>

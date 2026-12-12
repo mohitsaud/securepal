@@ -8,7 +8,7 @@ const organizationJsonLd = {
   '@type': 'Organization',
   name: 'SecurePal',
   url: SITE_URL,
-  logo: `${SITE_URL}/images/securepal-logo-navy.png`,
+  logo: `${SITE_URL}/logos/png/securepal-logo-light-bg-1200.png`,
   description:
     'Managed IT support and cybersecurity services for Australian businesses.',
 };

@@ -61,7 +61,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       name: 'SecurePal',
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/images/securepal-logo-navy.png`,
+        url: `${SITE_URL}/logos/png/securepal-logo-light-bg-1200.png`,
       },
     },
     mainEntityOfPage: new URL(`/blog/${post.slug}`, SITE_URL).toString(),
